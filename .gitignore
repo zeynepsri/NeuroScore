@@ -1,0 +1,19 @@
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins*
+
+# Gizli ayarlar (env.example.json şablondur, gerçek anahtarlar env.json içinde)
+env.json
+
+# Android imzalama anahtarları (ASLA depoya girmemeli)
+android/key.properties
+*.jks
+*.keystore
+
+# IDE dosyaları (kişisel yol içerir)
+.idea/
+*.iml
+
+# flutter run sırasında alınan ekran görüntüleri
+/flutter_*.png
