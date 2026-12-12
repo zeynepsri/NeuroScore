@@ -27,9 +27,8 @@ doğrulandığı / doğrulanmadığı.
 8. [Veritabanı ve güvenlik modeli](#8-veritabanı-ve-güvenlik-modeli)
 9. [Gizlilik ve güvenlik kuralları](#9-gizlilik-ve-güvenlik-kuralları)
 10. [Test ve doğrulama](#10-test-ve-doğrulama)
-11. [Release derlemesi ve imzalama](#11-release-derlemesi-ve-imzalama)
-12. [Bilinen sınırlar](#12-bilinen-sınırlar)
-13. [Yol haritası](#13-yol-haritası)
+11. [Bilinen sınırlar](#11-bilinen-sınırlar)
+12. [Yol haritası](#12-yol-haritası)
 
 ---
 
@@ -347,36 +346,7 @@ Geliştirme sırasında **fiilen çalıştırılan** doğrulamalar:
   ekrandaki skorla eşleşti; Sıralama, Profil ve ana ekran hatasız açıldı.
 - Release APK derlendi ve `INTERNET` izninin manifestte olduğu doğrulandı.
 
-## 11. Release derlemesi ve imzalama
-
-`android/key.properties` yoksa release derlemesi **debug anahtarıyla**
-imzalanır ve mağazaya yüklenemez (derleme uyarı verir). Gerçek imza için:
-
-```powershell
-keytool -genkey -v -keystore $env:USERPROFILE\neuroscore-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-```
-
-Ardından `android/key.properties` oluştur (depoya girmez; şifreleri kimseyle
-paylaşma, anahtar dosyasını yedekle, kaybedersen uygulamayı güncelleyemezsin):
-
-```
-storePassword=...
-keyPassword=...
-keyAlias=upload
-storeFile=C:/Users/<kullanıcı>/neuroscore-upload.jks
-```
-
-Derleme:
-
-```powershell
-flutter build apk --release --dart-define-from-file=env.json
-```
-
-Uygulama kimliği (`applicationId`): `com.neuroscore.app`. Mağazaya yüklemeden
-önce kendi alan adına uygun bir kimlikle değiştirmek istersen
-`android/app/build.gradle.kts` ve `MainActivity.kt` paket yolunu birlikte güncelle.
-
-## 12. Bilinen sınırlar
+## 11. Bilinen sınırlar
 
 - **Sahte skor tamamen önlenmez.** Sunucu girdileri ve tutarlılığı doğrular ama
   oyunun gerçekten oynandığını bilemez; kuralları bilen biri makul değerler
@@ -390,7 +360,7 @@ Uygulama kimliği (`applicationId`): `com.neuroscore.app`. Mağazaya yüklemeden
 - Sunucu tarafı Auth ayarları (e-posta doğrulama, oran sınırı, şifre politikası)
   panelde yapılandırılır ve bu depodan doğrulanamaz.
 
-## 13. Yol haritası
+## 12. Yol haritası
 
 - Gerçek imzalama anahtarı.
 - Diğer platformlar (`flutter create --platforms=...`).
